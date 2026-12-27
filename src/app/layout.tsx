@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { site } from "@/lib/data";
 import "./globals.css";
 
 const spaceGrotesk = localFont({
@@ -26,7 +27,7 @@ const jetbrains = localFont({
 const SITE_URL = "https://23f2003236.github.io";
 const TITLE = "Rohan Kumar — AI/ML Engineer & Full-Stack Developer";
 const DESCRIPTION =
-  "Rohan Kumar is a 3rd-year Data Science student at IIT Madras building intelligent software systems end to end — autonomous LLM agents, transformer ensembles, and full-stack products. Explore selected engineering case studies.";
+  "Explore Rohan Kumar’s work in AI/ML engineering at IIT Madras, from research agents that verify citations to transformer ensembles and full-stack applications.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b0e",
+  themeColor: "#040507",
   width: "device-width",
   initialScale: 1,
 };
@@ -91,10 +92,10 @@ const jsonLd = {
   "@type": "Person",
   name: "Rohan Kumar",
   url: SITE_URL,
-  email: "mailto:rohanobroy17@gmail.com",
+  email: site.links.email,
   jobTitle: "AI/ML Engineer & Full-Stack Developer",
   description: DESCRIPTION,
-  alumniOf: {
+  affiliation: {
     "@type": "CollegeOrUniversity",
     name: "Indian Institute of Technology Madras",
   },

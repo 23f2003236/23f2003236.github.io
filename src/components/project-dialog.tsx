@@ -13,7 +13,7 @@ export function ProjectDialog({
 }) {
   return (
     <Dialog open={!!project} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="max-h-[88vh] max-w-3xl overflow-y-auto border-line-strong bg-popover p-0 sm:rounded-lg">
+      <DialogContent className="max-h-[88vh] sm:max-w-3xl overflow-y-auto border-line-strong bg-popover p-0 sm:rounded-lg">
         {project && (
           <div className="text-left">
             <div className="border-b border-border p-6 md:p-8">
@@ -65,6 +65,17 @@ export function ProjectDialog({
                 </div>
               </section>
 
+              {project.metrics && (
+                <table className="w-full text-left text-sm">
+                  <caption className="kicker text-left mb-3">{project.id === "smart-mcq-solver" ? "Leaderboard MAP@3" : "Model limits and tools"}</caption>
+                  <tbody>{project.metrics.map(({ label, display }) => (
+                    <tr key={label} className="border-t border-border">
+                      <th className="py-2 font-normal">{label}</th>
+                      <td className="text-right font-mono text-brand">{display}</td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              )}
               {/* Problem */}
               <section aria-labelledby="dlg-problem">
                 <h3 id="dlg-problem" className="kicker mb-3">

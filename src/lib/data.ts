@@ -1,26 +1,14 @@
-/**
- * Verified site data for Rohan Kumar's portfolio.
- * Every fact, link and metric below was verified against the public
- * GitHub repositories (READMEs + repo metadata) on 2026-09-28.
- * Nothing here is fabricated or embellished.
- */
+const email = "rohanobroy17@gmail.com";
 
 export const site = {
   name: "Rohan Kumar",
   role: "AI/ML Engineer · Full-Stack Developer",
-  // Hero headline — engineering-oriented positioning, set as two display lines.
-  positioning: ["AI / ML Engineering", "Full-Stack Systems"],
-  statement:
-    "I build intelligent software systems from problem → architecture → implementation → deployment.",
-  // Flip to true to render the availability indicator in the hero.
-  availability: false,
-  avatar: "/avatar.png",
-  email: "rohanobroy17@gmail.com",
+  email,
   links: {
     github: "https://github.com/23f2003236",
     linkedin: "https://www.linkedin.com/in/rohan-k-066b36410/",
     kaggle: "https://www.kaggle.com/lukerohan",
-    email: "mailto:rohanobroy17@gmail.com",
+    email: `mailto:${email}`,
   },
   education: {
     school: "Indian Institute of Technology Madras",
@@ -31,11 +19,10 @@ export const site = {
 } as const;
 
 export const nav = [
+  { id: "home", label: "Home" },
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
   { id: "stack", label: "Stack" },
-  { id: "approach", label: "Approach" },
-  { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -57,6 +44,7 @@ export const stackGroups: StackGroup[] = [
       "PyTorch",
       "scikit-learn",
       "Hugging Face Transformers",
+      "LangGraph",
       "LangChain",
       "NVIDIA NIM",
       "Weights & Biases",
@@ -96,20 +84,12 @@ export const stackGroups: StackGroup[] = [
   },
   {
     title: "Tools & Platforms",
-    items: ["Git", "GitHub", "Vercel", "Vercel Blob", "Hugging Face Spaces"],
+    items: ["Git", "Linux", "GitHub", "Vercel", "Vercel Blob", "Hugging Face Spaces"],
     note: "Ship on free tiers, keep it reproducible",
   },
 ];
 
 export type ProjectLink = { github: string; live?: string };
-
-/** Visible card storytelling — concise, verified, no metrics inflation. */
-export type ProjectStory = {
-  problem: string;
-  solution: string;
-  engineering: string;
-  result: string;
-};
 
 export type ProjectDetail = {
   overview: string[];
@@ -126,7 +106,6 @@ export type Project = {
   name: string;
   kind: string;
   tagline: string;
-  story: ProjectStory;
   stack: string[];
   links: ProjectLink;
   image?: { src: string; alt: string };
@@ -134,23 +113,13 @@ export type Project = {
   detail: ProjectDetail;
 };
 
-export const projects: Project[] = [
+const projects: Project[] = [
   {
     id: "cortex-agent",
-    index: "01",
+    index: "05",
     name: "Cortex Agent",
     kind: "AI Agents · LLM Systems",
     tagline: "An autonomous multi-model AI agent studio, built on NVIDIA NIM frontier models.",
-    story: {
-      problem:
-        "Hosted chat UIs cap context, hide tool use, and trap artifacts inside the conversation.",
-      solution:
-        "An autonomous agent studio — a ReAct loop running real tools, streamed into a Claude-style artifacts canvas.",
-      engineering:
-        "FastAPI gateway over NVIDIA NIM (1M-token context), 7 tools, SQLite WAL, SSE heartbeat multi-tab sync, PBKDF2 + HMAC auth, daily token quotas.",
-      result:
-        "Deployed at cortex-agent-tawny.vercel.app with automated test suites covering auth, tools and sync.",
-    },
     stack: ["FastAPI", "LangChain", "NVIDIA NIM", "SQLite WAL", "SSE", "Vanilla JS"],
     links: {
       github: "https://github.com/23f2003236/cortex-agent",
@@ -217,20 +186,10 @@ export const projects: Project[] = [
   },
   {
     id: "nostalgianet",
-    index: "02",
+    index: "04",
     name: "NostalgiaNet++",
     kind: "Product · Full-Stack",
-    tagline: "A digital time capsule — seal memories now, unlock them years from now.",
-    story: {
-      problem:
-        "Memory apps are photo dumps. A time capsule's whole point is a lock enforced by software — not hidden with CSS.",
-      solution:
-        "Seal photos, videos and letters inside TimeVaults with future unlock dates — group invites pre-seal, public discovery, unlock-day notifications.",
-      engineering:
-        "Next.js App Router + Prisma/PostgreSQL (Neon), NextAuth (bcrypt + OAuth), byte-signature upload validation, server-side sealed-content redaction on every route.",
-      result:
-        "Live at nostalgia-net-silk.vercel.app — runs entirely on free tiers, $0/month infrastructure.",
-    },
+    tagline: "A digital time capsule that keeps photos, videos and letters sealed until a date you choose.",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "NextAuth", "Vercel Blob"],
     links: {
       github: "https://github.com/23f2003236/NostalgiaNet",
@@ -285,17 +244,7 @@ export const projects: Project[] = [
     index: "03",
     name: "Smart MCQ Solver",
     kind: "Deep Learning · IIT Madras",
-    tagline: "A 4-model ensemble for 5-option multiple-choice QA — scored by MAP@3.",
-    story: {
-      problem:
-        "5-option MCQ ranking scored by MAP@3 — while duplicated questions pushed naive local validation to a perfect ~1.0.",
-      solution:
-        "Four deliberately diverse models — TF-IDF+LogReg, a from-scratch BiLSTM, fine-tuned DeBERTa-v3-small and RoBERTa-base — fused by weighted rank voting.",
-      engineering:
-        "Leakage audit (242 duplicate train rows, 267 train/test overlaps), W&B-tracked training, clean src/ pipeline, Gradio demo on Hugging Face Spaces.",
-      result:
-        "Ensemble 0.7602 MAP@3 — above the best single model (0.7544).",
-    },
+    tagline: "Four models rank the best three answers to each question. Their combined score reached 0.7602 MAP@3.",
     stack: ["PyTorch", "Transformers", "scikit-learn", "Weights & Biases", "Gradio"],
     links: {
       github: "https://github.com/23f2003236/DL-23f2003236-notebook-t22026",
@@ -351,20 +300,10 @@ export const projects: Project[] = [
   },
   {
     id: "emp",
-    index: "04",
+    index: "06",
     name: "Examination Management Portal",
     kind: "Backend Systems · Flask",
     tagline: "Institution-grade exam lifecycle with zero client-side JavaScript.",
-    story: {
-      problem:
-        "Exam administration fails at the edges: double-booked seats, vague grading criteria, unaudited admin overrides.",
-      solution:
-        "A 3-role exam lifecycle platform — RBAC with approval gates, dynamic rubric grading, concurrency-safe slot booking.",
-      engineering:
-        "100% server-rendered PRG (zero client JS), atomic seat decrement with seat recovery, schema-level constraints, BookingHistory audit log, REST /api/v1.",
-      result:
-        "11/11 automated tests passing — auth, RBAC isolation, concurrency, cancellation, grading.",
-    },
     stack: ["Flask 3.1", "SQLAlchemy 2.0", "SQLite", "Bootstrap 5", "Jinja2"],
     links: { github: "https://github.com/23f2003236/examination-management-portal" },
     detail: {
@@ -446,19 +385,66 @@ export const additionalProjects = [
   },
 ] as const;
 
-export const githubRepos = [
-  { name: "cortex-agent", desc: "Autonomous multi-model AI agent studio — FastAPI, LangChain, NVIDIA NIM", href: "https://github.com/23f2003236/cortex-agent" },
-  { name: "NostalgiaNet", desc: "Digital time capsule & memory vault — Next.js, TypeScript, Prisma", href: "https://github.com/23f2003236/NostalgiaNet" },
-  { name: "DL-23f2003236-notebook-t22026", desc: "Smart MCQ Solver — 4-model ensemble, MAP@3 0.7602", href: "https://github.com/23f2003236/DL-23f2003236-notebook-t22026" },
-  { name: "examination-management-portal", desc: "Zero-JS exam lifecycle platform — Flask, SQLAlchemy, 11/11 tests", href: "https://github.com/23f2003236/examination-management-portal" },
-  { name: "Hospital-Management-System", desc: "JWT API + Redis cache + Celery jobs — Flask, Vue.js", href: "https://github.com/23f2003236/Hospital-Management-System" },
-  { name: "parkit-system", desc: "Parking management with admin analytics — Flask, Chart.js", href: "https://github.com/23f2003236/parkit-system" },
-  { name: "trekmanager", desc: "TrekVault trekking platform — Flask, MVC + service layer", href: "https://github.com/23f2003236/trekmanager" },
-  { name: "Deep-Learning", desc: "Interactive Deep Learning crash course with PyTorch", href: "https://github.com/23f2003236/Deep-Learning" },
-] as const;
+const scout: Project = {
+  id: "scout",
+  index: "01",
+  name: "Scout AI",
+  kind: "Research agent",
+  tagline: "A research agent that plans a search, checks citations and shows how it reached each conclusion.",
+  stack: ["LangGraph", "FastAPI", "NVIDIA NIM", "Vue", "PostgreSQL"],
+  links: { github: site.links.github + "/Scout-AI" },
+  detail: {
+    overview: [
+      "Give Scout a research question and watch it break the task into steps. You can inspect each tool call, pause to approve an action and export the report with its sources.",
+    ],
+    problem: "When a research agent cites a page, does the page actually support the claim? I wanted to see the evidence and give the agent a way to fill gaps.",
+    architecture: [
+      "A LangGraph planner turns the question into two to five steps. The executor selects tools and records each attempt.",
+      "A verifier checks the citations. Missing evidence can send the task back to the executor before the final report.",
+      "FastAPI streams updates to Vue as the run progresses. Checkpoints let a run pause for approval and resume later.",
+    ],
+    decisions: [
+      { title: "Route by task", body: "I use Nemotron Super for planning and verification, and Lightning for shorter tool calls." },
+      { title: "Limit retries", body: "Each step has a tool budget. Failed searches can try a different source within that limit." },
+    ],
+    challenges: ["Keeping human approval and recovery paths visible while the agent is running."],
+    results: ["Inspectable execution traces, automated evaluation runs and exports in Markdown, CSV and PDF."],
+  },
+};
 
-export const stats = [
-  { label: "Public repositories", value: 14, display: "14" },
-  { label: "Live deployments", value: 3, display: "3" },
-  { label: "Models ensembled", value: 4, display: "4" },
-] as const;
+const cortex: Project = {
+  id: "cortex",
+  index: "02",
+  name: "Cortex 5+",
+  kind: "Multimodal AI",
+  tagline: "An AI workspace for researching the web, asking questions about files and previewing generated code.",
+  stack: ["Next.js", "TypeScript", "Prisma", "NVIDIA NIM"],
+  links: {
+    github: site.links.github + "/CortexAI",
+    live: "https://cortex-ai-eight-teal.vercel.app",
+  },
+  detail: {
+    overview: ["Cortex brings document retrieval, web search, voice and vision into a single workspace. A split view lets you edit the output alongside the conversation."],
+    problem: "A follow-up question about a project can depend on several files, a web source and an earlier version of a generated component. I wanted to keep that context together.",
+    architecture: [
+      "A model router selects from five models on NVIDIA NIM. Users can adjust the reasoning effort for a conversation.",
+      "Retrieval pulls relevant passages from project files. Web research can run additional searches and link claims to sources.",
+      "A sandbox renders generated React and HTML, with a version history for reviewing changes.",
+    ],
+    decisions: [
+      { title: "Separate the preview", body: "A dedicated preview pane isolates generated output while the conversation stays visible." },
+      { title: "Keep local setup small", body: "Prisma supports a local SQLite setup and PostgreSQL for the hosted app." },
+    ],
+    challenges: ["Preserving file and chat boundaries between users while supporting public links for selected outputs."],
+    results: ["A deployed workspace with cited research, selectable models and versioned previews."],
+  },
+};
+
+const [agent, nostalgia, solver, examPortal] = projects;
+export const featured = [scout, cortex, solver, nostalgia];
+export const archive = { agent, examPortal };
+export const resources = [
+  { name: "Orbit", note: "An AI/ML study book with coding labs, quizzes and a browser-based scratchpad.", href: "https://23f2003236.github.io/Orbit-AI-ML-Engineering/", tag: "Interactive book" },
+  { name: "AI Engineering Atlas", note: "A free Hinglish guide to AI engineering, from Python fundamentals to RAG and fine-tuning.", href: "https://23f2003236.github.io/AI-Engineering/", tag: "MkDocs · Python" },
+  { name: "The Problem Solving Playbook", note: "A companion to my Python data structures and algorithms practice.", href: "https://23f2003236.github.io/Python-DSA-The-Problem-Solving-Playbook-/", tag: "Python · DSA" },
+];

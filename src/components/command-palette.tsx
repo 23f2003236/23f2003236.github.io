@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect } from "react";
-import { useRouter } from "next/navigation";
+
 import {
   ArrowUpRight,
   Command as CommandIcon,
@@ -19,7 +19,7 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
-import { site } from "@/lib/data";
+import { site, nav } from "@/lib/data";
 
 type PaletteProps = {
   open: boolean;
@@ -36,7 +36,7 @@ export function scrollToSection(id: string) {
 }
 
 export function CommandPalette({ open, setOpen }: PaletteProps) {
-  const router = useRouter();
+
 
   const run = useCallback(
     (fn: () => void) => {
@@ -71,34 +71,16 @@ export function CommandPalette({ open, setOpen }: PaletteProps) {
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Navigate">
-          <CommandItem onSelect={() => go("work")}>
-            <CommandIcon className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
-            Go to Work
-          </CommandItem>
-          <CommandItem onSelect={() => go("about")}>
-            <CommandIcon className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
-            Go to About
-          </CommandItem>
-          <CommandItem onSelect={() => go("stack")}>
-            <CommandIcon className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
-            Go to Stack
-          </CommandItem>
-          <CommandItem onSelect={() => go("approach")}>
-            <CommandIcon className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
-            Go to Approach
-          </CommandItem>
-          <CommandItem onSelect={() => go("resume")}>
-            <CommandIcon className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
-            Go to Resume
-          </CommandItem>
-          <CommandItem onSelect={() => go("contact")}>
-            <CommandIcon className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
-            Go to Contact
-          </CommandItem>
+          {nav.map(({id,label}) => (
+            <CommandItem key={id} onSelect={() => go(id)}>
+              <CommandIcon className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
+              Go to {label}
+            </CommandItem>
+          ))}
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Links">
-          <CommandItem onSelect={() => router.push(site.resumePath)}>
+          <CommandItem onSelect={() => run(() => { document.querySelector<HTMLAnchorElement>("a.resume")?.click(); })}>
             <FileDown className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
             Download résumé (PDF)
           </CommandItem>

@@ -1,52 +1,32 @@
-import { Reveal } from "@/components/reveal";
+import { stackGroups } from "@/lib/data";
+import { Reveal } from "./reveal";
 
-const d = (n: string) => `/icons/${n}.svg`;
-
-const tools = [
-  { name: "Python", icon: d("python") },
-  { name: "PyTorch", icon: d("pytorch") },
-  { name: "scikit-learn", icon: d("scikitlearn") },
-  { name: "FastAPI", icon: d("fastapi") },
-  { name: "Flask", icon: d("flask") },
-  { name: "Next.js", icon: d("nextjs") },
-  { name: "React", icon: d("react") },
-  { name: "Vue.js", icon: d("vuejs") },
-  { name: "TypeScript", icon: d("typescript") },
-  { name: "PostgreSQL", icon: d("postgresql") },
-  { name: "SQLite", icon: d("sqlite") },
-  { name: "Redis", icon: d("redis") },
-  { name: "Tailwind", icon: d("tailwindcss") },
-  { name: "Git", icon: d("git") },
-  { name: "Linux", icon: d("linux") },
-];
+const icons: Record<string, string> = {
+  Python:"python", PyTorch:"pytorch", "scikit-learn":"scikitlearn", TypeScript:"typescript",
+  FastAPI:"fastapi", Flask:"flask", Redis:"redis", "Next.js":"nextjs", React:"react",
+  "Vue.js":"vuejs", "Tailwind CSS":"tailwindcss", "PostgreSQL (Neon)":"postgresql",
+  "SQLite (WAL)":"sqlite", Git:"git", Linux:"linux"
+};
 
 export function Stack() {
-  const row = [...tools, ...tools];
   return (
-    <section id="stack" aria-labelledby="stack-title" className="scroll-mt-20 border-t border-border">
-      <div className="mx-auto max-w-3xl px-6 py-20">
+    <section id="stack" className="block-section">
+      <div className="wrap">
         <Reveal>
-          <h2 id="stack-title" className="display text-3xl font-semibold tracking-tight">
-            Stack I use
-          </h2>
-          <p className="mt-2 text-muted-foreground">
-            Languages, frameworks and tools across ML pipelines and full-stack apps.
-          </p>
+          <p className="kicker">03 / Toolkit</p>
+          <h2>Stack I use</h2>
         </Reveal>
-      </div>
-      <div className="overflow-hidden pb-20 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-        <ul className="stack-marquee flex w-max gap-4">
-          {row.map((t, i) => (
-            <li
-              key={i}
-              aria-hidden={i >= tools.length}
-              className="flex items-center gap-3 rounded-lg border border-line-strong bg-card px-5 py-3 text-sm font-medium"
-            >
-              <img src={t.icon} alt="" width={22} height={22} className="h-[22px] w-[22px]" />
-              {t.name}
-            </li>
+        <div className="tools">
+          {stackGroups.map(group => (
+            <Reveal key={group.title} className="tool-group">
+              <h3>{group.title}</h3>
+              <ul>{group.items.map(t => <li key={t}>
+                {icons[t] && <img alt="" width={18} height={18} src={`/icons/${icons[t]}.svg`} />}
+                {t}
+              </li>)}</ul>
+            </Reveal>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
