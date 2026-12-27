@@ -25,9 +25,9 @@ const jetbrains = localFont({
 });
 
 const SITE_URL = "https://23f2003236.github.io";
-const TITLE = "Rohan Kumar — AI/ML Engineer & Full-Stack Developer";
+const TITLE = "Rohan Kumar — AI/ML Engineer & Agentic AI Developer";
 const DESCRIPTION =
-  "Explore Rohan Kumar’s work in AI/ML engineering at IIT Madras, from research agents that verify citations to transformer ensembles and full-stack applications.";
+  "Rohan Kumar is an AI/ML engineer, agentic AI developer and IIT Madras data science student based in Bihar, India. Explore research agents and experiment with model voting.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   keywords: [
     "Rohan Kumar",
     "AI/ML Engineer",
-    "Full-Stack Developer",
+    "Agentic AI Developer",
     "IIT Madras",
     "Data Science",
     "Machine Learning",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Rohan Kumar — AI/ML Engineer & Full-Stack Developer",
+        alt: "Rohan Kumar — AI/ML Engineer & Agentic AI Developer",
       },
     ],
   },
@@ -93,7 +93,8 @@ const jsonLd = {
   name: "Rohan Kumar",
   url: SITE_URL,
   email: site.links.email,
-  jobTitle: "AI/ML Engineer & Full-Stack Developer",
+  homeLocation: { "@type": "Place", name: "Bihar, India" },
+  jobTitle: "AI/ML Engineer & Agentic AI Developer",
   description: DESCRIPTION,
   affiliation: {
     "@type": "CollegeOrUniversity",
@@ -103,8 +104,8 @@ const jsonLd = {
     "Machine Learning",
     "Deep Learning",
     "Generative AI",
-    "Full-Stack Development",
-    "Backend Engineering",
+    "Agentic AI",
+    "Retrieval-Augmented Generation",
     "Data Science",
   ],
   sameAs: [

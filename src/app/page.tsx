@@ -1,4 +1,6 @@
 import { Hero } from "@/components/hero";
+import { ModelLab } from "@/components/model-lab";
+import { Activity } from "@/components/activity";
 import { Work } from "@/components/work";
 import { About } from "@/components/about";
 import { Stack } from "@/components/stack";
@@ -13,8 +15,10 @@ export default function Home() {
       <main>
         <Hero />
         <Work />
+        <ModelLab />
         <About />
         <Stack />
+        <Activity />
       </main>
       <Contact />
     </>

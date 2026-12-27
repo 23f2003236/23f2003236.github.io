@@ -1,22 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, Plus } from "lucide-react";
-import { additionalProjects, archive, featured, resources, site, type Project } from "@/lib/data";
+import { ArrowUpRight, ChevronDown, Github, Globe, Plus } from "lucide-react";
+import { featured, moreProjects, site, type Project } from "@/lib/data";
 import { ProjectDialog } from "./project-dialog";
 import { Reveal } from "./reveal";
 
-const groups = {
-  "AI / ML": [archive.agent],
-  "Full-stack": [archive.examPortal, ...additionalProjects.slice(0, 3)],
-  "Learning": [...resources, ...additionalProjects.slice(3)],
-};
-
 export function Work() {
   const [selected, select] = useState<Project | null>(null);
-  const [filter, setFilter] = useState("All");
-  const items = Object.entries(groups).flatMap(([name, projects]) =>
-    filter === "All" || filter === name ? [...projects] : []);
   return (
     <section id="work" className="block-section">
       <div className="wrap">
@@ -35,30 +26,24 @@ export function Work() {
                 </button>
                 <button className="project-title" onClick={() => select(p)}>{p.name} <ArrowUpRight /></button>
                 <p>{p.tagline}</p>
-                <ul>{p.stack.slice(0, 3).map(tag => <li key={tag}>{tag}</li>)}</ul>
+                <div className="project-meta">
+                  <ul>{p.stack.slice(0, 3).map(tag => <li key={tag}>{tag}</li>)}</ul>
+                  <div>
+                    {p.links.live && <a href={p.links.live} target="_blank" rel="noreferrer" aria-label={p.name + " live demo"}><Globe size={17} /> Demo</a>}
+                    <a href={p.links.github} target="_blank" rel="noreferrer" aria-label={p.name + " source code"}><Github size={17} /> Code</a>
+                  </div>
+                </div>
               </article>
             </Reveal>
           ))}
         </div>
         <details className="archive">
           <summary>More projects <ChevronDown /></summary>
-          <div className="filters" role="group" aria-label="Filter project archive">
-            {["All", ...Object.keys(groups)].map(category => (
-              <button key={category} aria-pressed={filter === category} onClick={() => setFilter(category)}>
-                {category}
-              </button>
-            ))}
-          </div>
-          <div aria-live="polite">
-            {items.map(p => "detail" in p ?
-              <button className="row" key={p.name} onClick={() => select(p)}>
-                <strong>{p.name}</strong><span>{p.tagline}</span><Plus />
-              </button> :
-              <a className="row" key={p.name} href={p.href} target="_blank" rel="noreferrer">
-                <strong>{p.name}</strong><span>{p.note}</span><ArrowUpRight />
-              </a>
-            )}
-          </div>
+          {moreProjects.map(p => (
+            <a className="row" key={p.name} href={p.href} target="_blank" rel="noreferrer">
+              <strong>{p.name}</strong><span>{p.note}</span><ArrowUpRight />
+            </a>
+          ))}
         </details>
         <a className="inline-link" href={site.links.github + "?tab=repositories"} target="_blank" rel="noreferrer">
           All repositories on GitHub <ArrowUpRight />

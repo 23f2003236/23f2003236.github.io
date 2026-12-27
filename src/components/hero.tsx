@@ -17,7 +17,7 @@ function Clock() {
     const id = setInterval(tick, 10000);
     return () => clearInterval(id);
   }, []);
-  return <span className="timezone"><Globe2 size={15} /> India &nbsp; {time} IST</span>;
+  return <span className="timezone"><Globe2 size={15} /> Bihar, India &nbsp; {time} IST</span>;
 }
 
 function Letters({ text }: { text: string }) {
@@ -59,7 +59,10 @@ export function Hero() {
             <span aria-hidden="true" className="headline"><Letters text="PORTFOLIO" /></span>
           </h1>
           <div className="roles">
-            <p><strong>AI/ML</strong> Engineer</p>
+            <div className="profile-title">
+              <p><strong>AI/ML</strong> Engineer</p>
+              <div>Data Science Student <span aria-hidden="true">|</span> Agentic AI Developer</div>
+            </div>
             <div className="actions">
               <a className="round" aria-label="GitHub" href={site.links.github} target="_blank" rel="noreferrer"><Github /></a>
               <a className="round" aria-label="LinkedIn" href={site.links.linkedin} target="_blank" rel="noreferrer"><Linkedin /></a>

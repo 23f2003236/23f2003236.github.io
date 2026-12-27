@@ -2,7 +2,7 @@ const email = "rohanobroy17@gmail.com";
 
 export const site = {
   name: "Rohan Kumar",
-  role: "AI/ML Engineer · Full-Stack Developer",
+  role: "AI/ML Engineer · Agentic AI Developer",
   email,
   links: {
     github: "https://github.com/23f2003236",
@@ -21,73 +21,11 @@ export const site = {
 export const nav = [
   { id: "home", label: "Home" },
   { id: "work", label: "Work" },
+  { id: "lab", label: "Model lab" },
   { id: "about", label: "About" },
   { id: "stack", label: "Stack" },
   { id: "contact", label: "Contact" },
 ] as const;
-
-export type StackGroup = {
-  title: string;
-  items: string[];
-  note: string;
-};
-
-export const stackGroups: StackGroup[] = [
-  {
-    title: "Languages",
-    items: ["Python", "TypeScript", "JavaScript", "SQL", "Java"],
-    note: "Primary: Python & TypeScript",
-  },
-  {
-    title: "ML / AI",
-    items: [
-      "PyTorch",
-      "scikit-learn",
-      "Hugging Face Transformers",
-      "LangGraph",
-      "LangChain",
-      "NVIDIA NIM",
-      "Weights & Biases",
-      "Gradio",
-    ],
-    note: "From-scratch nets → fine-tuned transformers",
-  },
-  {
-    title: "Backend",
-    items: [
-      "Flask",
-      "FastAPI",
-      "SQLAlchemy",
-      "REST APIs",
-      "JWT auth",
-      "Redis",
-      "Celery",
-    ],
-    note: "Stateless APIs, caching, background jobs",
-  },
-  {
-    title: "Frontend",
-    items: [
-      "Next.js",
-      "React",
-      "Vue.js",
-      "Tailwind CSS",
-      "shadcn/ui",
-      "Bootstrap 5",
-    ],
-    note: "App Router, design systems, streaming UI",
-  },
-  {
-    title: "Data",
-    items: ["PostgreSQL (Neon)", "SQLite (WAL)", "Prisma"],
-    note: "Schema-first, constraint-driven modeling",
-  },
-  {
-    title: "Tools & Platforms",
-    items: ["Git", "Linux", "GitHub", "Vercel", "Vercel Blob", "Hugging Face Spaces"],
-    note: "Ship on free tiers, keep it reproducible",
-  },
-];
 
 export type ProjectLink = { github: string; live?: string };
 
@@ -108,280 +46,113 @@ export type Project = {
   tagline: string;
   stack: string[];
   links: ProjectLink;
-  image?: { src: string; alt: string };
   metrics?: { label: string; value: number; display: string }[];
   detail: ProjectDetail;
 };
 
-const projects: Project[] = [
-  {
-    id: "cortex-agent",
-    index: "05",
-    name: "Cortex Agent",
-    kind: "AI Agents · LLM Systems",
-    tagline: "An autonomous multi-model AI agent studio, built on NVIDIA NIM frontier models.",
-    stack: ["FastAPI", "LangChain", "NVIDIA NIM", "SQLite WAL", "SSE", "Vanilla JS"],
-    links: {
-      github: "https://github.com/23f2003236/cortex-agent",
-      live: "https://cortex-agent-tawny.vercel.app",
-    },
-    image: {
-      src: "/work/cortex-agent.webp",
-      alt: "Cortex Agent landing page — autonomous multi-model AI agent studio",
-    },
-    metrics: [
-      { label: "Max context window", value: 1_000_000, display: "1M" },
-      { label: "Max output tokens", value: 128_000, display: "128K" },
-      { label: "Autonomous tools", value: 7, display: "7" },
+const nostalgia: Project = {
+  id: "nostalgianet",
+  index: "04",
+  name: "NostalgiaNet++",
+  kind: "Digital time capsule",
+  tagline: "Seal photos, videos and letters with friends, then open them together on a date you choose.",
+  stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "NextAuth", "Vercel Blob"],
+  links: {
+    github: site.links.github + "/NostalgiaNet",
+    live: "https://nostalgia-net-silk.vercel.app",
+  },
+  detail: {
+    overview: ["NostalgiaNet++ lets a group collect memories in a shared time capsule. Contributors can add photos and letters until the owner seals it. On the unlock date, the app sends a reminder."],
+    problem: "A surprise only works if a public link or preview cannot reveal the contents of a sealed capsule too early.",
+    architecture: [
+      "Next.js handles shared vaults, invitations and public discovery pages.",
+      "Prisma and PostgreSQL store membership, unlock dates and reactions. Vercel Blob stores media.",
+      "Access checks run on the server before returning a vault or generating a preview.",
     ],
-    detail: {
-      overview: [
-        "Cortex Agent bridges raw LLM APIs and an end-to-end autonomous research & coding environment. Users get multi-chapter, in-depth answers instead of shallow snippets, rendered as streaming Markdown with live artifact capture.",
-        "It runs a dynamically selectable model registry on NVIDIA NIM — frontier models with up to 1,000,000-token context windows and 128,000-token output ceilings — fronted by a FastAPI gateway that owns auth, quotas, tool dispatch and SSE streaming.",
-      ],
-      problem:
-        "Hosted chat UIs cap context, hide tool use, and lock artifacts inside the conversation. I wanted an agent workspace where long-context reasoning, real tools, and exportable artifacts are first-class — and where the whole stack could be self-hosted with zero vendor lock-in beyond the model API.",
-      architecture: [
-        "FastAPI gateway (Uvicorn ASGI) handling auth, quotas, tool execution and SSE streams",
-        "LangChain ReAct agent engine with bound tool schemas; model-agnostic via OpenAI-compatible NIM endpoints",
-        "Tool dispatcher: web_search (DuckDuckGo with exponential backoff), fetch_webpage (SSRF-guarded), calculator, wikipedia_lookup (EN/HI), weather_lookup (Open-Meteo), current_datetime, remember (persistent memory)",
-        "SQLite in WAL mode as the transactional store — users, sessions, conversations, artifacts, usage quotas",
-        "Sync engine: /api/sync/heartbeat + /api/sync/state keep every open tab consistent via SSE + polling",
-        "Zero-bundler vanilla-JS frontend: Marked.js streaming render, Prism.js highlighting, KaTeX math/chemistry, DOMPurify sanitization",
-        "Document ingestion pipeline: PyPDF, python-docx, OpenPyXL, Pillow",
-      ],
-      decisions: [
-        {
-          title: "NVIDIA NIM as the model layer",
-          body: "Free-tier access to frontier-scale models with 1M context made long-document workflows possible without per-token cost anxiety; the OpenAI-compatible API keeps the registry swappable.",
-        },
-        {
-          title: "ReAct over custom orchestration",
-          body: "LangChain's ReAct loop gave auditable tool-calling with bound schemas. I wanted tool decisions visible and interruptible, not hidden inside a proprietary runtime.",
-        },
-        {
-          title: "SQLite WAL instead of Postgres",
-          body: "Write-Ahead Logging gives crash-resilient concurrent reads with mutex-guarded writes — zero infrastructure, zero setup, and it comfortably serves a single-node multi-user app.",
-        },
-        {
-          title: "Zero-bundler frontend",
-          body: "Pure ES6 + CSS variables with no build step keeps the project clone-and-run-able in seconds and makes the frontend auditable by anyone who can read vanilla JS.",
-        },
-        {
-          title: "Security as a default",
-          body: "PBKDF2-HMAC-SHA256 password hashing with per-user salts, HMAC-signed session tokens, daily token quotas, regex scrubbing of leaked keys in streams, and an SSRF guard blocking loopback/private ranges in the web-fetch tool.",
-        },
-      ],
-      challenges: [
-        "Streaming with reasoning headroom: reasoning models need dedicated +8K token headroom so internal thinking never starves user-facing output.",
-        "Auto-healing syntax fences: when generation hits a token boundary mid-code-block, the live parser must close the fence before render to avoid a broken UI.",
-        "Turn-order integrity across tabs: cryptographically guarded conversation sequencing prevents out-of-order message placement when the same conversation is open in multiple windows.",
-      ],
-      results: [
-        "Deployed and publicly accessible at cortex-agent-tawny.vercel.app",
-        "Shipped with automated test suites covering auth, quotas, models, tools (test_production_readiness.py) and multi-tab sync (test_multi_browser_sync.py)",
-        "Under active development — architectural upgrades and new toolkits shipping continuously",
-      ],
-    },
-  },
-  {
-    id: "nostalgianet",
-    index: "04",
-    name: "NostalgiaNet++",
-    kind: "Product · Full-Stack",
-    tagline: "A digital time capsule that keeps photos, videos and letters sealed until a date you choose.",
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "NextAuth", "Vercel Blob"],
-    links: {
-      github: "https://github.com/23f2003236/NostalgiaNet",
-      live: "https://nostalgia-net-silk.vercel.app",
-    },
-    image: {
-      src: "/work/nostalgianet.webp",
-      alt: "NostalgiaNet++ — a digital time capsule for the moments that matter",
-    },
-    detail: {
-      overview: [
-        "NostalgiaNet++ is a product, not a CRUD app: TimeVaults are sealed capsules of media and notes that stay locked until a chosen date. Contributors can be invited before the seal — perfect for group trips, birthdays and milestones.",
-        "Beyond vaults there are Albums for collections that don't need a lock date, a Journal for day-to-day reflections, seven color themes with light/dark mode, shareable public links with auto-generated social preview cards, and an admin panel for moderation.",
-      ],
-      problem:
-        "Most 'memory' apps are photo dumps. The emotional core of a time capsule is the lock — anticipation enforced by software. That raises hard requirements: content must be cryptographically out of reach until the unlock date, collaboration must end cleanly at the seal, and public discovery must never leak private media.",
-      architecture: [
-        "Next.js App Router + TypeScript: server components for authenticated shells, dedicated route groups for /discover (SEO-friendly), /v/[id] (public shareable vaults) and /join-vault/[token] (invite redemption)",
-        "PostgreSQL (Neon) behind Prisma — schema covers users, vaults, memories, albums, journal entries, invites, reactions and moderation state",
-        "NextAuth.js: credentials provider with bcrypt (12 salt rounds) + Google OAuth",
-        "Vercel Blob for media storage with validated uploads (extension + byte-signature checks, size caps)",
-        "Scheduled cron for unlock-day notifications; smoke-test script verifies the upload route after deploy",
-      ],
-      decisions: [
-        {
-          title: "Server-side redaction everywhere",
-          body: "Sealed vault content (cover images, memories) is redacted at the data layer for any viewer who isn't the owner or invited contributor — enforced across every public and authenticated route. The lock is real, not cosmetic.",
-        },
-        {
-          title: "Free-tier-only economics",
-          body: "Neon Postgres, Vercel Blob, Vercel hosting — the whole product runs at $0/month. Constraints shaped the architecture: blob storage over local disk, serverless cron over a worker box.",
-        },
-        {
-          title: "Upload trust nothing",
-          body: "Files are validated by both extension and byte signature and size-capped before they ever touch storage. Admin credentials are generated from environment variables at setup time, never committed.",
-        },
-      ],
-      challenges: [
-        "Designing invite flows that expire cleanly when a vault seals, with tokens that can't be replayed afterwards.",
-        "Keeping the discovery page SEO-friendly while guaranteeing zero leakage of sealed content into SSR HTML or social previews.",
-        "Modeling time itself: unlock dates are business state — queries must distinguish 'not yet', 'unlocked', and 'sealed forever' without race conditions.",
-      ],
-      results: [
-        "Live in production at nostalgia-net-silk.vercel.app — real users can seal vaults today",
-        "Runs entirely on free tiers ($0/month infrastructure cost)",
-        "Solo build, developed with AI coding tools for implementation and reviewed for architecture, security and correctness",
-      ],
-    },
-  },
-  {
-    id: "smart-mcq-solver",
-    index: "03",
-    name: "Smart MCQ Solver",
-    kind: "Deep Learning · IIT Madras",
-    tagline: "Four models rank the best three answers to each question. Their combined score reached 0.7602 MAP@3.",
-    stack: ["PyTorch", "Transformers", "scikit-learn", "Weights & Biases", "Gradio"],
-    links: {
-      github: "https://github.com/23f2003236/DL-23f2003236-notebook-t22026",
-      live: "https://huggingface.co/spaces/Rohan014/smart-mcq-solver-roberta",
-    },
-    metrics: [
-      { label: "TF-IDF + LogReg", value: 0.7511, display: "0.7511" },
-      { label: "BiLSTM (from scratch)", value: 0.754, display: "0.7540" },
-      { label: "DeBERTa-v3-small", value: 0.7544, display: "0.7544" },
-      { label: "RoBERTa-base", value: 0.7544, display: "0.7544" },
-      { label: "Weighted ensemble", value: 0.7602, display: "0.7602" },
+    decisions: [
+      { title: "Separate permission from presentation", body: "The server removes restricted fields before the page gets its data, even on public links." },
+      { title: "Check the upload itself", body: "File signatures and size limits help catch invalid media before storage." },
     ],
-    detail: {
-      overview: [
-        "The task: given a question and five options (A–E), return the top-3 most likely correct answers, scored with MAP@3 (Mean Average Precision at 3). It's the Deep Learning course project at IIT Madras, framed as a Kaggle-style competition.",
-        "The final ensemble — weighted rank voting across all four models (0.15 TF-IDF, 0.20 LSTM, 0.40 DeBERTa, 0.25 RoBERTa) — scored 0.7602 MAP@3 on the leaderboard, better than every individual model.",
-      ],
-      problem:
-        "Multiple-choice QA is a ranking problem, not a generation problem. The trap is validation: duplicated and overlapping questions inflate local accuracy to ~1.0, so naive model selection would chase phantom gains. The leaderboard is the only honest signal.",
-      architecture: [
-        "TF-IDF + Logistic Regression — fast classical baseline over concatenated question+option text",
-        "BiLSTM — word-level tokenizer, 2-layer bidirectional LSTM built and trained completely from scratch, no pretrained weights",
-        "DeBERTa-v3-small — each (question, option) pair scored independently as correct/wrong through a custom classification head",
-        "RoBERTa-base — Hugging Face's native multiple-choice head; all 5 options pass through the encoder in one shot",
-        "Ensemble — per-model top-3 lists fused by weighted rank voting into the final prediction",
-        "Clean src/ package: config, preprocessing, dataset, MAP@3 metric, ensemble, inference, predict — plus a standalone Gradio app on Hugging Face Spaces (ZeroGPU)",
-      ],
-      decisions: [
-        {
-          title: "Four deliberately different models",
-          body: "A classical baseline, a from-scratch network, a pair-wise scorer and a joint-encoder cover different failure modes — diversity is what makes rank-vote ensembling work.",
-        },
-        {
-          title: "Weights proportional to trust",
-          body: "0.40 on DeBERTa and 0.25 on RoBERTa reflect leaderboard evidence, not intuition. The classical model still contributes 0.15 because its errors are the least correlated.",
-        },
-        {
-          title: "Leaderboard over local validation",
-          body: "After finding 242 duplicate train rows and 267 questions shared between train and test, every local metric became untrustworthy by construction. All model selection was anchored to MAP@3 on the leaderboard.",
-        },
-      ],
-      challenges: [
-        "The leakage audit: duplicate detection during EDA reframed the whole project — local validation scores near 1.0 were memorization, not learning.",
-        "Budget-scale training: three deep models tracked end-to-end in Weights & Biases (loss, MAP@3, accuracy, F1 per epoch) to compare runs side by side on constrained compute.",
-        "Packaging: turning notebooks into a clean src/ pipeline so the deployed Gradio demo loads the exact fine-tuned RoBERTa checkpoint used for scoring.",
-      ],
-      results: [
-        "Ensemble MAP@3: 0.7602 — above the best single model (0.7544)",
-        "RoBERTa-base deployed as a public Gradio demo on Hugging Face Spaces",
-        "Full experiment trail: notebooks, milestones, W&B logs and a project report (PDF) in the repository",
-      ],
-    },
+    challenges: ["Handling invitations on the boundary between contributions closing and the capsule unlocking."],
+    results: ["Deployed a working app with group vaults, albums, journals and unlock-day notifications."],
   },
-  {
-    id: "emp",
-    index: "06",
-    name: "Examination Management Portal",
-    kind: "Backend Systems · Flask",
-    tagline: "Institution-grade exam lifecycle with zero client-side JavaScript.",
-    stack: ["Flask 3.1", "SQLAlchemy 2.0", "SQLite", "Bootstrap 5", "Jinja2"],
-    links: { github: "https://github.com/23f2003236/examination-management-portal" },
-    detail: {
-      overview: [
-        "An institutional examination platform that governs the full lifecycle: courses, exams, rubrics, slots, bookings, evaluations and scorecards — across Administrators, Faculty Examiners and Student Candidates.",
-        "The architectural constraint is the point: every critical workflow — authentication, scheduling, rubric building, booking, cancellation, grading, admin overrides — runs server-rendered over HTTP POST/GET with the PRG pattern. Zero client-side JavaScript required for core functionality.",
-      ],
-      problem:
-        "Exam administration fails at the edges: two students booking the last seat simultaneously, examiners grading with vague criteria, admins overriding schedules without an audit trail. I wanted a system where those edges are handled by constraints and state machines, not by frontend polish.",
-      architecture: [
-        "Flask application factory with modular blueprints: main, auth, admin, examiner, student, api",
-        "Declarative SQLAlchemy 2.0 models — User/ExaminerProfile/StudentProfile, Course, Examination, ExaminationSlot, Booking + BookingHistory (audit log), Evaluation + EvaluationRubricScore",
-        "Programmatic database generation (init_db.py): tables, check constraints, foreign keys and seed data built entirely in code",
-        "RBAC via Flask-Login + custom decorators (@role_required) with an approval-workflow gate for examiners (pending_approval state)",
-        "Validators for slot overlap, student clash and single-booking; atomic seat decrement with 'Full' state transition and seat recovery on cancellation",
-        "RESTful JSON API under /api/v1: health, statistics, courses, examinations, slots, examiners, students, bookings",
-      ],
-      decisions: [
-        {
-          title: "Zero-JS as a feature",
-          body: "Server-rendered PRG removes an entire class of client bugs and makes the flows testable with plain HTTP. Bootstrap JS is bundled locally only for alerts/dropdowns — never for business logic.",
-        },
-        {
-          title: "Schema as law",
-          body: "Check constraints and foreign keys encode business invariants (capacity, status transitions) at the database level, so even a bug in a route can't corrupt the state machine.",
-        },
-        {
-          title: "Audit everything an admin touches",
-          body: "BookingHistory records reschedules and seat transfers — institutional systems need forensics, not just current state.",
-        },
-      ],
-      challenges: [
-        "Concurrency-safe booking: the test suite explicitly covers atomic seat decrement, transition to 'Full', overbooking rejection and the single-booking guarantee.",
-        "Dynamic rubrics: multi-criterion evaluation built at runtime by admins, scored by examiners, converted to percentages and letter grades on printable scorecards (@media print styling).",
-        "Role boundaries: HTTP 403 enforcement is tested — a student can't reach examiner routes even with a crafted request.",
-      ],
-      results: [
-        "11/11 automated tests passing, covering auth, RBAC isolation, exam lifecycle, concurrency, cancellation, rescheduling and rubric grading",
-        "Documented architecture: PROJECT_SPEC.md (business invariants), ARCHITECTURE.md (state machines, zero-JS design), DATABASE.md (ERD + data dictionary)",
-      ],
-    },
-  },
-];
+};
 
-/**
- * Compact secondary list — rendered as table rows, visually subordinate
- * to the four featured case studies. Order reflects priority.
- */
-export const additionalProjects = [
+export const solver: Project = {
+  id: "smart-mcq-solver",
+  index: "03",
+  name: "Smart MCQ Solver",
+  kind: "Deep learning",
+  tagline: "Four models rank the best three answers to each question. Their combined score reached 0.7602 MAP@3.",
+  stack: ["PyTorch", "Transformers", "scikit-learn", "Weights & Biases", "Gradio"],
+  links: {
+    github: "https://github.com/23f2003236/DL-23f2003236-notebook-t22026",
+    live: "https://huggingface.co/spaces/Rohan014/smart-mcq-solver-roberta",
+  },
+  metrics: [
+    { label: "TF-IDF + LogReg", value: 0.7511, display: "0.7511" },
+    { label: "BiLSTM (from scratch)", value: 0.754, display: "0.7540" },
+    { label: "DeBERTa-v3-small", value: 0.7544, display: "0.7544" },
+    { label: "RoBERTa-base", value: 0.7544, display: "0.7544" },
+    { label: "Weighted ensemble", value: 0.7602, display: "0.7602" },
+  ],
+  detail: {
+    overview: [
+      "The task: given a question and five options (A–E), return the top-3 most likely correct answers, scored with MAP@3 (Mean Average Precision at 3). It's the Deep Learning course project at IIT Madras, framed as a Kaggle-style competition.",
+      "The final ensemble — weighted rank voting across all four models (0.15 TF-IDF, 0.20 LSTM, 0.40 DeBERTa, 0.25 RoBERTa) — scored 0.7602 MAP@3 on the leaderboard, better than every individual model.",
+    ],
+    problem:
+      "Multiple-choice QA is a ranking problem, not a generation problem. The trap is validation: duplicated and overlapping questions inflate local accuracy to ~1.0, so naive model selection would chase phantom gains. The leaderboard is the only honest signal.",
+    architecture: [
+      "TF-IDF + Logistic Regression — fast classical baseline over concatenated question+option text",
+      "BiLSTM — word-level tokenizer, 2-layer bidirectional LSTM built and trained completely from scratch, no pretrained weights",
+      "DeBERTa-v3-small — each (question, option) pair scored independently as correct/wrong through a custom classification head",
+      "RoBERTa-base — Hugging Face's native multiple-choice head; all 5 options pass through the encoder in one shot",
+      "Ensemble — per-model top-3 lists fused by weighted rank voting into the final prediction",
+      "Clean src/ package: config, preprocessing, dataset, MAP@3 metric, ensemble, inference, predict — plus a standalone Gradio app on Hugging Face Spaces (ZeroGPU)",
+    ],
+    decisions: [
+      {
+        title: "Four deliberately different models",
+        body: "A classical baseline, a from-scratch network, a pair-wise scorer and a joint-encoder cover different failure modes — diversity is what makes rank-vote ensembling work.",
+      },
+      {
+        title: "Weights proportional to trust",
+        body: "0.40 on DeBERTa and 0.25 on RoBERTa reflect leaderboard evidence, not intuition. The classical model still contributes 0.15 because its errors are the least correlated.",
+      },
+      {
+        title: "Leaderboard over local validation",
+        body: "After finding 242 duplicate train rows and 267 questions shared between train and test, every local metric became untrustworthy by construction. All model selection was anchored to MAP@3 on the leaderboard.",
+      },
+    ],
+    challenges: [
+      "The leakage audit: duplicate detection during EDA reframed the whole project — local validation scores near 1.0 were memorization, not learning.",
+      "Budget-scale training: three deep models tracked end-to-end in Weights & Biases (loss, MAP@3, accuracy, F1 per epoch) to compare runs side by side on constrained compute.",
+      "Packaging: turning notebooks into a clean src/ pipeline so the deployed Gradio demo loads the exact fine-tuned RoBERTa checkpoint used for scoring.",
+    ],
+    results: [
+      "Ensemble MAP@3: 0.7602 — above the best single model (0.7544)",
+      "RoBERTa-base deployed as a public Gradio demo on Hugging Face Spaces",
+      "Full experiment trail: notebooks, milestones, W&B logs and a project report (PDF) in the repository",
+    ],
+  },
+};
+
+export const moreProjects = [
+  {
+    name: "Orbit",
+    note: "An AI/ML study book with coding labs, quizzes and a browser scratchpad.",
+    href: "https://23f2003236.github.io/Orbit-AI-ML-Engineering/",
+  },
+  {
+    name: "HMS",
+    note: "Hospital Management System with role-based dashboards, appointment reminders and monthly reports.",
+    href: site.links.github + "/Hospital-Management-System",
+  },
   {
     name: "ParkIt",
-    note: "Multi-user parking management — admin lots with auto-generated spots, first-available booking and release, occupancy history, Chart.js dashboards.",
-    href: "https://github.com/23f2003236/parkit-system",
-    tag: "Flask · Chart.js",
-  },
-  {
-    name: "Hospital Management System",
-    note: "Stateless JWT API with three roles (admin / doctor / patient), Redis-cached dashboards, Celery beat reminders and monthly reports.",
-    href: "https://github.com/23f2003236/Hospital-Management-System",
-    tag: "Flask · Vue · Redis · Celery",
-  },
-  {
-    name: "TrekVault",
-    note: "Trekking platform — 3-role RBAC, CSRF protection, trek lifecycle transitions, admin reports and global search.",
-    href: "https://github.com/23f2003236/trekmanager",
-    tag: "Flask · SQLAlchemy",
-  },
-  {
-    name: "Python-DSA",
-    note: "Structured data-structures & algorithms coverage in Python — foundations, searching and sorting, reference cheatsheets.",
-    href: "https://github.com/23f2003236/Python-DSA",
-    tag: "Python · DSA",
-  },
-  {
-    name: "Deep Learning Crash Course",
-    note: "Interactive, self-contained web resource covering core deep-learning concepts — the pattern first, then the PyTorch implementation.",
-    href: "https://github.com/23f2003236/Deep-Learning",
-    tag: "PyTorch · Teaching",
+    note: "Parking reservations with automatic spot assignment, booking history and occupancy charts.",
+    href: site.links.github + "/parkit-system",
   },
 ] as const;
 
@@ -418,7 +189,7 @@ const cortex: Project = {
   name: "Cortex 5+",
   kind: "Multimodal AI",
   tagline: "An AI workspace for researching the web, asking questions about files and previewing generated code.",
-  stack: ["Next.js", "TypeScript", "Prisma", "NVIDIA NIM"],
+  stack: ["NVIDIA NIM", "RAG", "TypeScript", "Prisma"],
   links: {
     github: site.links.github + "/CortexAI",
     live: "https://cortex-ai-eight-teal.vercel.app",
@@ -440,11 +211,4 @@ const cortex: Project = {
   },
 };
 
-const [agent, nostalgia, solver, examPortal] = projects;
 export const featured = [scout, cortex, solver, nostalgia];
-export const archive = { agent, examPortal };
-export const resources = [
-  { name: "Orbit", note: "An AI/ML study book with coding labs, quizzes and a browser-based scratchpad.", href: "https://23f2003236.github.io/Orbit-AI-ML-Engineering/", tag: "Interactive book" },
-  { name: "AI Engineering Atlas", note: "A free Hinglish guide to AI engineering, from Python fundamentals to RAG and fine-tuning.", href: "https://23f2003236.github.io/AI-Engineering/", tag: "MkDocs · Python" },
-  { name: "The Problem Solving Playbook", note: "A companion to my Python data structures and algorithms practice.", href: "https://23f2003236.github.io/Python-DSA-The-Problem-Solving-Playbook-/", tag: "Python · DSA" },
-];
