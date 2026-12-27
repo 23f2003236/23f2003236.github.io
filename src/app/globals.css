@@ -320,17 +320,48 @@ a,button {transition:background-color .25s, color .25s, border-color .25s, trans
 .tool-group img {filter:saturate(.83) brightness(1.16)}
 .tool-group img[src$="nextjs.svg"] {filter:invert(1)}
 .surface {background:#ffffff07;border:1px solid var(--rule)}
-#contact {text-align:center;padding-bottom:36px;background:radial-gradient(ellipse at bottom,#141c2c,transparent 70%)}
-#contact h2 {font-size:clamp(58px,10vw,168px);margin:24px 0}
-.address,#contact .actions,.footer-links div {display:flex;align-items:center;justify-content:center;gap:14px}
-.address {position:relative;margin-bottom:38px}
-.address a {font-size:clamp(18px,2.4vw,38px);font-weight:420;color:#bdc7d8;letter-spacing:-.045em}
+#contact {padding-bottom:36px;background:radial-gradient(ellipse at bottom,#141c2c,transparent 70%)}
+.contact-grid {display:grid;grid-template-columns: .95fr 1.05fr;gap:6vw}
+#contact h2 {font-size:clamp(60px,7.8vw,118px);margin:22px 0}
+.invitation {font-size:clamp(16px,1.4vw,20px);color:#adb3c0;line-height:1.6;letter-spacing:-.02em;max-width:35ch}
+.address,.footer-links div,.send-row {display:flex;align-items:center;gap:14px}
+.address {position:relative;margin-top:26px}
+.address a {font-size:clamp(18px,1.8vw,28px);font-weight:440;color:#d9e4fa;letter-spacing:-.035em}
 .address a:hover {color:white}
 .address button {width:34px;height:34px}
 .address svg {width:15px}
 .address span {position:absolute;top:110%;color:var(--brand);font-size:12px}
+.message-form {display:grid;align-content:start;gap:24px;min-width:0}
+.sender {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.message-form label {display:grid;gap:10px;min-width:0;font-size:14px;font-weight:520;letter-spacing:-.01em}
+.message-form :is(input:not([type=hidden],[hidden]),textarea) {
+  width:100%;min-width:0;padding:14px 16px;border-radius:12px;
+  background:#c0d6ff0a;border:1px solid #b7c7e340;
+  font-size:16px;font-weight:400;line-height:1.5;transition:border-color .2s;
+}
+.message-form textarea {min-height:136px;resize:vertical}
+.message-form :is(input,textarea)::placeholder {color:#939bad}
+.message-form :is(input,textarea):focus {border-color:var(--brand);outline:2px solid #b6ceff22;outline-offset:2px}
+.message-form button:disabled {opacity:.7;cursor:wait}
+.send-row {justify-content:space-between;flex-wrap:wrap}
+.send-row p {color:#9fa7b9;font-size:12px}
+.send-row a {text-decoration:underline;text-underline-offset:3px}
+.delivery {font-size:14px;line-height:1.55;color:#ffbdb4;margin-top:-8px}
+.delivery:empty {display:none}
+.delivery[data-state=waiting] {color:var(--brand)}
+.delivery[data-state=sent] {color:#a2eccb}
 .footer-links {border-top:1px solid var(--rule);margin-top:8vw;padding-top:32px;color:#c1c6d0;font-size:14px}
 .footer-links div {gap:26px}
+@media(max-width:900px) {
+  .contact-grid {grid-template-columns:minmax(0,1fr);gap:48px}
+  .invitation {max-width:52ch}
+}
+@media(max-width:540px) {
+  .sender {grid-template-columns:minmax(0,1fr)}
+  .message-form {gap:18px}
+  .send-row {flex-direction:column}
+  .send-row .pill {width:100%}
+}
 @media(max-width:760px) {
   .projects,.split,.tools {grid-template-columns:1fr;gap:42px}
   .row {display:grid;grid-template-columns:1fr 24px;gap:8px}

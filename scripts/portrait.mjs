@@ -1,12 +1,12 @@
 /** Sample Rohan's supplied portrait for the point renderer. The original
  * colour photo isn't needed at runtime. Run from the project root with
- * node scripts/portrait.mjs "path/to/Profile Photo.png".
+ * node scripts/portrait.mjs local-portraits/rohan.png.
  */
 import sharp from "sharp";
 import { writeFile } from "node:fs/promises";
 
 const width = 420, height = 514;
-const rgb = await sharp(process.argv[2]).extract({ left: 0, top: 60, width: 1047, height: 1281 })
+const rgb = await sharp(process.argv[2]).extract({ left: 0, top: 36, width: 1024, height: 1253 })
   .removeAlpha().resize(width, height).raw().toBuffer();
 const light = new Uint8Array(width * height);
 const clamp = n => Math.min(1, Math.max(0, n));
@@ -29,7 +29,7 @@ for (let i = 0; i < light.length; i++) {
     }
   }
   const contrast = light[i] + (light[i] - area) * 1.65;
-  const tone = light[i] < 95 ? .04 + Math.pow(light[i] / 125, 2.1) :
+  const tone = light[i] < 95 ? .04 + Math.pow(Math.max(0, contrast) / 115, 1.75) :
     .08 + .91 * Math.pow(clamp((contrast - 112) / 123), 1.65);
   const rim = Math.min(.40, edge / 79);
   const falloff = clamp((height-y)/115) * clamp(Math.min(x,width-x)/35);
