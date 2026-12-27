@@ -331,6 +331,8 @@ a,button {transition:background-color .25s, color .25s, border-color .25s, trans
 .address button {width:34px;height:34px}
 .address svg {width:15px}
 .address span {position:absolute;top:110%;color:var(--brand);font-size:12px}
+.email-options {margin-top:32px;flex-wrap:wrap}
+.email-options .pill {gap:10px}
 .message-form {display:grid;align-content:start;gap:24px;min-width:0}
 .sender {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .message-form label {display:grid;gap:10px;min-width:0;font-size:14px;font-weight:520;letter-spacing:-.01em}

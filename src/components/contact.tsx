@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUp, ArrowUpRight, Check, Copy, LoaderCircle } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, LoaderCircle, Mail } from "lucide-react";
 import { site } from "@/lib/data";
 
 const endpoint = `https://formsubmit.co/${site.email}`;
@@ -83,10 +83,10 @@ function MessageForm() {
           {sending ? <>Sending… <LoaderCircle className="animate-spin" /></> :
             <>Send message <ArrowUpRight /></>}
         </button>
-        <p>Delivered via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer">FormSubmit</a></p>
+        <p>Sending via <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noreferrer">FormSubmit</a> can take a minute.</p>
       </div>
       <p role="status" className="delivery" data-state={status}>
-        {status === "waiting" && "Still sending. Please keep this tab open while I confirm your submission."}
+        {status === "waiting" && "Still sending. Please keep this tab open until you see confirmation."}
         {status === "sent" && "Thanks! Your message was submitted."}
         {status === "error" && "Submission couldn’t be confirmed. Please try again or email me directly."}
         {status === "pending" && "Email delivery is awaiting activation. Please use my email address for now."}
@@ -120,6 +120,13 @@ export function Contact() {
                 {feedback === "Copied" ? <Check /> : <Copy />}
               </button>
               <span role="status">{feedback}</span>
+            </div>
+            <div className="actions email-options">
+              <a className="pill" href={site.links.email}>Email me <Mail /></a>
+              <a className="pill" target="_blank" rel="noreferrer"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}`}>
+                Open Gmail <ArrowUpRight />
+              </a>
             </div>
           </div>
           <MessageForm />
