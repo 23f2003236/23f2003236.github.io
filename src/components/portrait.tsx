@@ -4,20 +4,29 @@ import { useEffect, useRef } from "react";
 
 const W = 420, H = 514;
 const clamp = (t: number) => Math.max(0, Math.min(1, t));
-const palette = ["#475477", "#6984bc", "#8699c4", "#a7bff3", "#bdceff", "#d5e2ff", "#eef6ff", "#ffffff"];
+const lightOnDark = ["#475477", "#6984bc", "#8699c4", "#a7bff3", "#bdceff", "#d5e2ff", "#eef6ff", "#ffffff"];
+
+const inkOnPaper = ["#adbbd3", "#90a2be", "#7487a5", "#506183", "#334363", "#202e47", "#0b1426", "#040814"];
 
 type Point = { x: number; y: number; dx: number; dy: number; size: number; delay: number; shade: number };
 
-function cloud(weights: Uint8Array) {
+function cloud(weights: Uint8Array, dark: boolean) {
   const points: Point[] = [];
   // Deterministic placement keeps the face stable across resizes and replays.
   let seed = 2336;
   const random = () => ((seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296);
   for (let i = 0; i < weights.length; i++) {
-    const weight = weights[i] / 255;
-    if (!weight || random() > .16 + weight * .89) continue;
-    const x = i % W - 215 + random() - .5;
-    const y = Math.floor(i / W) - 18 + random() - .5;
+    if (!weights[i]) continue;
+    // On paper, lay down more ink in the shadows and leave highlights bare.
+    const tone = weights[i] / 255;
+    const row = Math.floor(i / W);
+    const col = i % W;
+    // The source map fades to black around the shirt. Fade the ink there too.
+    const fade = dark ? 1 : clamp((H - row) / 160) ** 2 * clamp(Math.min(col, W - col) / 45);
+    const weight = dark ? tone : (1 - tone) ** 1.75;
+    if (random() > fade * (.16 + weight * .89)) continue;
+    const x = col - 215 + random() - .5;
+    const y = row - 18 + random() - .5;
     const angle = random() * Math.PI * 2;
     const dist = 130 + random() ** 2 * 960;
     const haze = random() < .085 ? random() ** 3 * 115 : 0;
@@ -51,6 +60,8 @@ export function Portrait({ playing }: { playing: boolean }) {
     const start = performance.now() - Number(elapsed ?? 0);
     let width = 0, height = 0, scale = 1, top = 0, frame = 0, last = -100;
     let visible = true, disposed = false;
+    let dark = document.documentElement.classList.contains("dark");
+    let weights: Uint8Array | undefined;
     let points: ReturnType<typeof cloud> = [];
     const stars = Array.from({ length: 2100 }, () => ({
       x: Math.random(), y: Math.random(), phase: Math.random() * 6.28,
@@ -62,7 +73,8 @@ export function Portrait({ playing }: { playing: boolean }) {
       c.save();
       c.translate(width / 2, top);
       c.scale(scale, scale);
-      c.globalCompositeOperation = "lighter";
+      const palette = dark ? lightOnDark : inkOnPaper;
+      c.globalCompositeOperation = dark ? "lighter" : "source-over";
       let shade = -1;
       for (const p of points) {
         if (p.shade !== shade) c.fillStyle = palette[shade = p.shade];
@@ -109,7 +121,7 @@ export function Portrait({ playing }: { playing: boolean }) {
       const c = ctx!;
       pointer.x += (pointer.targetX - pointer.x) * .065;
       pointer.y += (pointer.targetY - pointer.y) * .065;
-      c.fillStyle = "#ccdeff";
+      c.fillStyle = dark ? "#ccdeff" : "#425980";
       const count = Math.min(stars.length, width * height / 610);
       for (let i = 0; i < count; i++) {
         const s = stars[i];
@@ -153,19 +165,31 @@ export function Portrait({ playing }: { playing: boolean }) {
       visible = entry.isIntersecting;
       schedule();
     });
+    const themeObserver = new MutationObserver(() => {
+      const next = document.documentElement.classList.contains("dark");
+      if (next === dark) return;
+      dark = next;
+      if (weights) {
+        points = cloud(weights, dark);
+        resize();
+      }
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     bounds.observe(canvas);
     observer.observe(canvas);
     window.addEventListener("pointermove", move);
     reduced.addEventListener("change", schedule);
     fetch("/portrait.bin").then(r => r.arrayBuffer()).then(data => {
       if (disposed || data.byteLength !== W * H) return;
-      points = cloud(new Uint8Array(data));
+      weights = new Uint8Array(data);
+      points = cloud(weights, dark);
       resize();
     }).catch(() => { /* Keep the star field if the portrait is unavailable. */ });
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      themeObserver.disconnect();
       bounds.disconnect();
       window.removeEventListener("pointermove", move);
       reduced.removeEventListener("change", schedule);

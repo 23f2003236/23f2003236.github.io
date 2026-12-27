@@ -1,9 +1,29 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Download, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { site, nav } from "@/lib/data";
 import { CommandPalette } from "./command-palette";
+
+function updateBrowserColor() {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (meta) meta.content = document.documentElement.classList.contains("dark") ? "#040507" : "#ffffff";
+}
+
+function ThemeToggle() {
+  useEffect(updateBrowserColor, []);
+  function toggle() {
+    const dark = document.documentElement.classList.toggle("dark");
+    updateBrowserColor();
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+  }
+  return (
+    <button className="theme-toggle round" type="button" onClick={toggle}>
+      <span className="to-light"><Sun /><span className="sr-only">Switch to light theme</span></span>
+      <span className="to-dark"><Moon /><span className="sr-only">Switch to dark theme</span></span>
+    </button>
+  );
+}
 
 export function Nav() {
   const [menu, setMenu] = useState(false);
@@ -42,7 +62,8 @@ export function Nav() {
         ))}
       </nav>
       <div className="actions">
-        <a className="pill resume" href={site.resumePath} download>Résumé <Download /></a>
+        <ThemeToggle />
+        <a className="pill resume" href={site.resumePath} target="_blank" rel="noopener noreferrer">Résumé <ArrowUpRight /></a>
         <button className="toggle round" aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu}
           aria-controls="navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
       </div>

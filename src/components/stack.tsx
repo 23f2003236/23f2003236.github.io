@@ -1,39 +1,37 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  AudioLines, Brain, ChartNoAxesCombined, Database, Github, Link2, Network,
-  PanelsTopLeft, Search, Cpu, Trophy, Volume2, VolumeX,
-} from "lucide-react";
-
+import { Database, Github, Search, Volume2, VolumeX, Workflow } from "lucide-react";
 
 const categories = ["All", "AI/ML", "Agentic AI", "Data", "Tools"];
 const tools = [
-  ["Python", "AI/ML", "python", "Train models and build the research loop in Scout AI."],
-  ["PyTorch", "AI/ML", "pytorch", "Train a bidirectional LSTM from scratch for Smart MCQ Solver."],
-  ["scikit-learn", "AI/ML", "scikitlearn", "Set a baseline with TF-IDF and logistic regression."],
-  ["Transformers", "AI/ML", "", "Fine-tune DeBERTa and RoBERTa to rank answer choices."],
-  ["Weights & Biases", "AI/ML", "", "Track loss and MAP@3 across training runs."],
-  ["Gradio", "AI/ML", "", "Serve the RoBERTa demo on Hugging Face Spaces."],
-  ["LangGraph", "Agentic AI", "", "Connect planning, execution and citation checks in Scout AI."],
-  ["LangChain", "Agentic AI", "", "Define tools and connect language models to agent workflows."],
-  ["NVIDIA NIM", "Agentic AI", "", "Route planning and tool calls to different models."],
-  ["RAG", "Agentic AI", "", "Retrieve relevant passages from project files in Cortex 5+."],
-  ["FastAPI", "Agentic AI", "fastapi", "Stream agent steps and approvals to the Scout AI interface."],
-  ["PostgreSQL", "Data", "postgresql", "Persist research runs, traces and checkpoints."],
-  ["SQLite", "Data", "sqlite", "Store Scout AI runs locally during development."],
-  ["Redis", "Data", "redis", "Cache hospital dashboard queries in HMS."],
-  ["SQL", "Data", "", "Query structured records and join related data."],
-  ["Git", "Tools", "git", "Version model code and experiment configurations."],
-  ["GitHub", "Tools", "", "Publish project code and deploy this portfolio with Actions."],
-  ["Linux", "Tools", "linux", "Run Python scripts and manage project environments."],
-  ["Kaggle", "Tools", "", "Evaluate answer rankings on the Smart MCQ Solver leaderboard."],
+  ["Python", "AI/ML", "python"],
+  ["PyTorch", "AI/ML", "pytorch"],
+  ["scikit-learn", "AI/ML", "scikitlearn"],
+  ["Transformers", "AI/ML", "huggingface-color"],
+  ["Weights & Biases", "AI/ML", "weightsandbiases"],
+  ["Gradio", "AI/ML", "gradio-color"],
+  ["Streamlit", "AI/ML", "streamlit"],
+  ["LangGraph", "Agentic AI", "langgraph"],
+  ["LangChain", "Agentic AI", "langchain"],
+  ["MCP", "Agentic AI", "mcp"],
+  ["Grok API", "Agentic AI", "grok"],
+  ["NVIDIA NIM", "Agentic AI", "nvidia"],
+  ["RAG", "Agentic AI", Search],
+  ["FastAPI", "Agentic AI", "fastapi"],
+  ["Qdrant", "Data", "qdrant"],
+  ["PostgreSQL", "Data", "postgresql"],
+  ["SQLite", "Data", "sqlite"],
+  ["Redis", "Data", "redis"],
+  ["SQL", "Data", Database],
+  ["JavaScript", "Tools", "javascript"],
+  ["Docker", "Tools", "docker"],
+  ["System Design", "Tools", Workflow],
+  ["Git", "Tools", "git"],
+  ["GitHub", "Tools", Github],
+  ["Linux", "Tools", "linux"],
+  ["Kaggle", "Tools", "kaggle"],
 ] as const;
-const glyphs: Record<string, typeof Brain> = {
-  Transformers: Brain, "Weights & Biases": ChartNoAxesCombined, Gradio: PanelsTopLeft,
-  LangGraph: Network, LangChain: Link2, "NVIDIA NIM": Cpu, RAG: Search, SQL: Database,
-  GitHub: Github, Kaggle: Trophy,
-};
 
 function useHoverSound() {
   const player = useRef<AudioContext | null>(null);
@@ -115,47 +113,37 @@ function useHoverSound() {
 
 export function Stack() {
   const [filter, setFilter] = useState("All");
-  const [active, setActive] = useState(0);
   const { play, toggle, muted, ready } = useHoverSound();
   return (
     <section id="stack" className="block-section">
       <div className="wrap">
-        <p className="kicker">04 / Toolkit</p>
+        <p className="kicker">03 / Toolkit</p>
         <div className="stack-heading">
           <h2>Tech stack</h2>
-          <button type="button" className="pill" aria-pressed={!muted && ready} aria-label="Stack sound" onClick={toggle}>
-            {muted ? <VolumeX /> : <Volume2 />} {muted ? "Sound off" : ready ? "Sound on" : "Enable sound"}
+          <button type="button" className="round" aria-pressed={!muted && ready} aria-label="Stack sound" onClick={toggle}>
+            {muted || !ready ? <VolumeX /> : <Volume2 />}
           </button>
         </div>
-        <div className="stack-controls">
-          <div className="filters" role="group" aria-label="Filter tech stack">
-            {categories.map(cat => (
-              <button key={cat} aria-pressed={filter === cat} onClick={() => {
-                setFilter(cat);
-                setActive(cat === "All" ? 0 : tools.findIndex(t => t[1] === cat));
-              }}>{cat}</button>
-            ))}
-          </div>
-          <span><AudioLines size={18} />{muted ? "Explore each tool" : ready ? "Hover or tap to play" : "Tap a tool to enable hover sound"}</span>
+        <div className="filters stack-controls" role="group" aria-label="Filter tech stack">
+          {categories.map(cat => (
+            <button key={cat} aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>
+          ))}
         </div>
         <div className="instruments">
-          {tools.map(([name, category, icon], i) => {
+          {tools.map(([name, category, Icon], i) => {
             if (filter !== "All" && filter !== category) return null;
-            const Glyph = glyphs[name];
             return (
-              <button key={name} aria-pressed={active === i}
-                onPointerEnter={e => {
-                  if (e.pointerType === "mouse") { setActive(i); void play(i); }
-                }}
-                onFocus={() => setActive(i)}
-                onClick={() => { setActive(i); void play(i, true); }}>
-                {icon ? <img alt="" width={21} height={21} src={`/icons/${icon}.svg`} /> : <Glyph size={20} />}
+              <button key={name} type="button"
+                onPointerEnter={e => { if (e.pointerType === "mouse") void play(i); }}
+                onClick={() => void play(i, true)}>
+                {typeof Icon === "string"
+                  ? <img alt="" width={21} height={21} src={`/icons/${Icon}.svg`} />
+                  : <Icon size={20} />}
                 {name}
               </button>
             );
           })}
         </div>
-        <p className="tool-use"><strong>{tools[active][0]}</strong>{tools[active][3]}</p>
       </div>
     </section>
   );

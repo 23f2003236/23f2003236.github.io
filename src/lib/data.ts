@@ -21,7 +21,6 @@ export const site = {
 export const nav = [
   { id: "home", label: "Home" },
   { id: "work", label: "Work" },
-  { id: "lab", label: "Model lab" },
   { id: "about", label: "About" },
   { id: "stack", label: "Stack" },
   { id: "contact", label: "Contact" },
@@ -78,7 +77,7 @@ const nostalgia: Project = {
   },
 };
 
-export const solver: Project = {
+const solver: Project = {
   id: "smart-mcq-solver",
   index: "03",
   name: "Smart MCQ Solver",

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/data";
 import { Reveal } from "./reveal";
 
@@ -7,9 +7,9 @@ export function About() {
     <section id="about" className="block-section">
       <Reveal className="wrap split">
         <div>
-          <p className="kicker">03 / About</p>
+          <p className="kicker">02 / About</p>
           <h2>Hi, I’m Rohan.</h2>
-          <a className="pill" href={site.resumePath} download>Download résumé <Download /></a>
+          <a className="pill" href={site.resumePath} target="_blank" rel="noopener noreferrer">View résumé <ArrowUpRight /></a>
         </div>
         <div className="bio">
           <p>I’m an AI/ML engineer based in Bihar, India. I study Data Science and Applications at IIT Madras and build agents that can check their own work.</p>

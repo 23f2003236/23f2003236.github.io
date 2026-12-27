@@ -1,4 +1,4 @@
-// Refresh on Pages builds. A transient GitHub failure must not break deployment.
+// Keep the last complete calendar if GitHub is unreachable or returns partial data.
 import { writeFile } from "node:fs/promises";
 
 try {
@@ -20,7 +20,8 @@ try {
       throw new Error("Missing date or contribution count");
     return n;
   });
-  await writeFile("src/lib/activity.json", JSON.stringify({start, counts}) + "\n");
+  await writeFile("src/lib/activity.json", JSON.stringify({ start, counts, updatedAt: new Date().toISOString() }) + "\n");
 } catch (err) {
+  if (process.argv.includes("--strict")) throw err;
   console.warn("Keeping last verified GitHub activity snapshot.", err.message);
 }

@@ -5,7 +5,7 @@ import { useCallback, useEffect } from "react";
 import {
   ArrowUpRight,
   Command as CommandIcon,
-  FileDown,
+  FileText,
   Github,
   Linkedin,
   Mail,
@@ -63,7 +63,10 @@ export function CommandPalette({ open, setOpen }: PaletteProps) {
     return () => document.removeEventListener("keydown", down);
   }, [open, setOpen]);
 
-  const external = (url: string) => run(() => window.open(url, "_blank", "noopener"));
+  const external = (url: string) => {
+    setOpen(false);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
@@ -80,9 +83,9 @@ export function CommandPalette({ open, setOpen }: PaletteProps) {
         </CommandGroup>
         <CommandSeparator />
         <CommandGroup heading="Links">
-          <CommandItem onSelect={() => run(() => { document.querySelector<HTMLAnchorElement>("a.resume")?.click(); })}>
-            <FileDown className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
-            Download résumé (PDF)
+          <CommandItem onSelect={() => external(site.resumePath)}>
+            <FileText className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />
+            Open résumé (PDF)
           </CommandItem>
           <CommandItem onSelect={() => external(site.links.github)}>
             <Github className="mr-2 h-4 w-4 text-muted-foreground" aria-hidden />

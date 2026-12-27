@@ -3,11 +3,14 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/data";
-import { start, counts } from "@/lib/activity.json";
+import { start, counts, updatedAt } from "@/lib/activity.json";
 
 const dates = counts.map((_, i) => new Date(Date.parse(start) + i * 86400000));
 const format = new Intl.DateTimeFormat("en-GB", { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" });
 const month = new Intl.DateTimeFormat("en-GB", {month:"short",timeZone:"UTC"});
+const syncTime = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata",
+}).format(new Date(updatedAt));
 const offset = dates[0].getUTCDay();
 const weeks = Math.ceil((counts.length + offset) / 7);
 const total = counts.reduce((sum, n) => sum+n, 0);
@@ -47,6 +50,7 @@ export function Activity() {
         <span>{describe(day)}</span>
         <span>Less {[0,1,2,3,4].map(i => <i key={i} data-level={i} />)} More</span>
       </div>
+      <time dateTime={updatedAt}>Last synced {syncTime} IST</time>
     </section>
   );
 }

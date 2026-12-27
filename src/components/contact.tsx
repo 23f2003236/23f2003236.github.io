@@ -111,7 +111,7 @@ export function Contact() {
       <div className="wrap">
         <div className="contact-grid">
           <div>
-            <p className="kicker">05 / Contact</p>
+            <p className="kicker">04 / Contact</p>
             <h2>Let’s talk.</h2>
             <p className="invitation">Have a project in mind or a question about my work? Send me a note.</p>
             <div className="address">

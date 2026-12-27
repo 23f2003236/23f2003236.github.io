@@ -27,7 +27,7 @@ const jetbrains = localFont({
 const SITE_URL = "https://23f2003236.github.io";
 const TITLE = "Rohan Kumar — AI/ML Engineer & Agentic AI Developer";
 const DESCRIPTION =
-  "Rohan Kumar is an AI/ML engineer, agentic AI developer and IIT Madras data science student based in Bihar, India. Explore research agents and experiment with model voting.";
+  "Rohan Kumar is an AI/ML engineer, agentic AI developer and IIT Madras data science student based in Bihar, India. Explore my AI agents, ML projects and tools.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -122,6 +122,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html:
+          "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.remove('dark')}catch{}"
+        }} />
+      </head>
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable} antialiased bg-background text-foreground font-sans`}
       >
